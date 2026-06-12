@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moniola — Executive Operating Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --ink:       #0C0F1A;
+  --ink-deep:  #060810;
+  --gold:      #C8973F;
+  --gold-lt:   #E2B96A;
+  --gold-pale: #F5E8CC;
+  --ivory:     #F7F3EC;
+  --ivory-dim: #EDE7DA;
+  --slate:     #8B95A6;
+  --slate-lt:  #B4BCCA;
+  --white:     #FFFFFF;
+  --border:    rgba(200,151,63,0.2);
+  --border-lt: rgba(200,151,63,0.1);
+
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body:    'Outfit', system-ui, sans-serif;
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--body);
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 48px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(247,243,236,0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-lt);
+  transition: background 0.3s;
+}
+.nav-logo {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+  transition: color 0.2s;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--gold); }
+.nav-cta {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border: 1.5px solid var(--gold);
+  border-radius: 2px;
+  color: var(--gold);
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--gold); color: var(--white); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background: var(--ink-deep);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 8vw;
+  gap: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 70% at 0% 60%, rgba(200,151,63,0.09) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 100% 10%, rgba(200,151,63,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+/* Decorative large M */
+.hero::after {
+  content: 'M';
+  position: absolute;
+  right: -2vw;
+  bottom: -8vh;
+  font-family: var(--display);
+  font-size: 40vw;
+  font-weight: 700;
+  color: rgba(200,151,63,0.03);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-text { position: relative; z-index: 1; }
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow-line {
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+.hero-eyebrow-text {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+.hero-headline {
+  font-family: var(--display);
+  font-size: clamp(38px, 4.5vw, 68px);
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.08;
+  margin-bottom: 28px;
+}
+.hero-headline em {
+  font-style: italic;
+  color: var(--gold-lt);
+}
+.hero-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--slate-lt);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 44px;
+}
+.hero-sub strong { color: rgba(255,255,255,0.7); font-weight: 500; }
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  padding: 14px 32px;
+  background: var(--gold);
+  color: var(--ink-deep);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+.btn-ghost {
+  padding: 14px 32px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Hero right — credential stack */
+.hero-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cred-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,151,63,0.15);
+  border-radius: 6px;
+  padding: 20px 24px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: border-color 0.3s, background 0.3s;
+}
+.cred-block:hover {
+  background: rgba(200,151,63,0.06);
+  border-color: rgba(200,151,63,0.35);
+}
+.cred-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(200,151,63,0.12);
+  border: 1px solid rgba(200,151,63,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.cred-info {}
+.cred-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+.cred-value {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* ─── SECTION WRAPPER ─── */
+section {
+  padding: 120px 8vw;
+}
+.section-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.section-eyebrow-line {
+  width: 32px; height: 1.5px;
+  background: var(--gold);
+}
+.section-eyebrow-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.section-heading {
+  font-family: var(--display);
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 500;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+.section-heading em { font-style: italic; color: #7A5C2A; }
+.section-lead {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--slate);
+  max-width: 620px;
+  line-height: 1.8;
+  margin-bottom: 64px;
+}
+
+/* ─── PHILOSOPHY SECTION ─── */
+#philosophy { background: var(--ivory); }
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.philosophy-quote-block {
+  position: sticky;
+  top: 100px;
+}
+.pull-quote {
+  font-family: var(--display);
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink);
+  border-left: 3px solid var(--gold);
+  padding-left: 28px;
+  margin-bottom: 24px;
+}
+.pull-attribution {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  padding-left: 28px;
+}
+.philosophy-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.pillar {
+  padding: 28px 32px;
+  background: var(--white);
+  border: 1px solid var(--ivory-dim);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.pillar:hover {
+  border-color: var(--border);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+}
+.pillar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s;
+}
+.pillar:hover::before { transform: scaleY(1); }
+.pillar-num {
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.pillar-title {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.pillar-body {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.75;
+}
+
+/* ─── PRINCIPLES SECTION ─── */
+#principles {
+  background: var(--ink);
+  color: var(--white);
+}
+#principles .section-heading { color: var(--white); }
+#principles .section-lead { color: var(--slate-lt); }
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(200,151,63,0.15);
+  border: 1px solid rgba(200,151,63,0.15);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.principle-cell {
+  background: var(--ink);
+  padding: 36px 32px;
+  transition: background 0.3s;
+}
+.principle-cell:hover { background: rgba(200,151,63,0.06); }
+.principle-n {
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 300;
+  color: rgba(200,151,63,0.2);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.principle-title {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.principle-body {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--slate-lt);
+  line-height: 1.75;
+}
+.principle-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(200,151,63,0.1);
+  border: 1px solid rgba(200,151,63,0.2);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* ─── FRAMEWORKS SECTION ─── */
+#frameworks { background: var(--ivory); }
+.frameworks-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.framework-card {
+  background: var(--white);
+  border: 1px solid var(--ivory-dim);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.framework-card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  border-color: var(--border);
+}
+.framework-card-header {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--ivory-dim);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.framework-card-title {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.framework-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--gold-pale);
+  padding: 5px 11px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.framework-card-body { padding: 24px 32px 32px; }
+.framework-intro {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+.iar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.iar-cell {
+  padding: 16px;
+  background: var(--ivory);
+  border-radius: 4px;
+  text-align: center;
+}
+.iar-letter {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.iar-word {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.iar-desc {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.5;
+}
+.decision-rows { display: flex; flex-direction: column; gap: 10px; }
+.decision-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--ivory);
+  border-radius: 4px;
+  font-size: 13px;
+}
+.decision-level {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.decision-cond {
+  color: var(--ink);
+  font-weight: 300;
+}
+.decision-action {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.act { background: rgba(76,175,130,0.12); color: #2E7D5A; }
+.flag { background: rgba(200,151,63,0.12); color: #7A5C2A; }
+.escalate { background: rgba(201,96,90,0.1); color: #8B3530; }
+
+/* Stakeholder tiers */
+.tier-list { display: flex; flex-direction: column; gap: 0; }
+.tier-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--ivory-dim);
+}
+.tier-row:last-child { border-bottom: none; }
+.tier-name {
+  padding: 16px 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-right: 1px solid var(--ivory-dim);
+  padding-right: 16px;
+}
+.tier-desc {
+  padding: 16px 0 16px 16px;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+/* Comm protocol list */
+.comm-list { display: flex; flex-direction: column; gap: 8px; }
+.comm-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ivory-dim);
+  font-size: 13px;
+}
+.comm-item:last-child { border-bottom: none; }
+.comm-tag {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--gold-pale);
+  color: #7A5C2A;
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-top: 1px;
+}
+.comm-text { color: var(--ink); font-weight: 300; line-height: 1.6; }
+
+/* ─── SIMULATION (PROOF) SECTION ─── */
+#proof {
+  background: var(--ink-deep);
+  color: var(--white);
+}
+#proof .section-heading { color: var(--white); }
+#proof .section-lead { color: var(--slate-lt); }
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.proof-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(200,151,63,0.14);
+  border-radius: 6px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.3s;
+}
+.proof-card:hover {
+  border-color: rgba(200,151,63,0.4);
+  background: rgba(200,151,63,0.04);
+}
+.proof-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.proof-scenario {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.proof-title {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.proof-body {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--slate-lt);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+.proof-outcome {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: rgba(200,151,63,0.08);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+}
+.proof-outcome-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.proof-outcome-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 300;
+  line-height: 1.6;
+}
+/* Wide proof card */
+.proof-card.wide {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.proof-levels { display: flex; flex-direction: column; gap: 16px; }
+.proof-level {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.proof-level-num {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 300;
+  color: rgba(200,151,63,0.3);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 36px;
+}
+.proof-level-content {}
+.proof-level-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.proof-level-body {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--slate-lt);
+  line-height: 1.65;
+}
+
+/* ─── CLOSE / CTA SECTION ─── */
+#close {
+  background: var(--ivory);
+  text-align: center;
+  padding: 140px 8vw;
+}
+.close-inner { max-width: 720px; margin: 0 auto; }
+.close-heading {
+  font-family: var(--display);
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.close-body {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+.close-divider {
+  width: 60px; height: 1.5px;
+  background: var(--gold);
+  margin: 0 auto 48px;
+}
+.close-cta-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-cta-primary {
+  padding: 16px 40px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.btn-cta-primary:hover { background: var(--gold); }
+.btn-cta-gold {
+  padding: 16px 40px;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-cta-gold:hover { background: var(--gold); color: var(--white); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink-deep);
+  padding: 36px 8vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-brand {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+}
+.footer-brand span { color: var(--gold); }
+.footer-note {
+  font-size: 12px;
+  color: var(--slate);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; padding-top: 120px; padding-bottom: 80px; gap: 48px; min-height: auto; }
+  .hero::after { display: none; }
+  .philosophy-grid { grid-template-columns: 1fr; gap: 48px; }
+  .philosophy-quote-block { position: static; }
+  .principles-grid { grid-template-columns: 1fr 1fr; }
+  .frameworks-layout { grid-template-columns: 1fr; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .proof-card.wide { grid-column: span 1; grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  section { padding: 80px 6vw; }
+  .hero { padding: 120px 6vw 80px; }
+  .principles-grid { grid-template-columns: 1fr; }
+  .iar-grid { grid-template-columns: repeat(3, 1fr); }
+  .tier-row { grid-template-columns: 1fr; }
+  .tier-name { border-right: none; padding-bottom: 0; border-bottom: 1px solid var(--ivory-dim); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">Moni<span>ola</span></div>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#principles">Principles</a></li>
+    <li><a href="#frameworks">Frameworks</a></li>
+    <li><a href="#proof">In Action</a></li>
+  </ul>
+  <a href="#close" class="nav-cta">Work With Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Executive Operating Blueprint</span>
+    </div>
+    <h1 class="hero-headline">
+      I don't see my role<br>as just <em>"supporting"</em><br>an executive.
+    </h1>
+    <p class="hero-sub">
+      That word is too small for what the job actually is.<br><br>
+      My role is to <strong>protect, optimise, and multiply</strong> the effectiveness of the executive I support — so they can focus on what actually moves the business forward.
+    </p>
+    <div class="hero-actions">
+      <a href="#philosophy" class="btn-primary">See My Blueprint</a>
+      <a href="#close" class="btn-ghost">Work With Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="cred-block reveal">
+      <div class="cred-icon">🤝</div>
+      <div class="cred-info">
+        <div class="cred-label">Partnership Style</div>
+        <div class="cred-value">Strategic partner — not task executor. I think two steps ahead.</div>
+      </div>
+    </div>
+    <div class="cred-block reveal reveal-delay-1">
+      <div class="cred-icon">🛡️</div>
+      <div class="cred-info">
+        <div class="cred-label">Trust Standard</div>
+        <div class="cred-value">The executive no longer feels the need to double-check my work.</div>
+      </div>
+    </div>
+    <div class="cred-block reveal reveal-delay-2">
+      <div class="cred-icon">⚡</div>
+      <div class="cred-info">
+        <div class="cred-label">Operating Mode</div>
+        <div class="cred-value">Calm under pressure. Proactive by default. Clear in every situation.</div>
+      </div>
+    </div>
+    <div class="cred-block reveal reveal-delay-3">
+      <div class="cred-icon">🎯</div>
+      <div class="cred-info">
+        <div class="cred-label">Success Metric</div>
+        <div class="cred-value">Outcomes — not activity. Things move, people are clear, the executive stays in control.</div>
+      </div>
+    </div>
+    <div class="cred-block reveal reveal-delay-4">
+      <div class="cred-icon">📐</div>
+      <div class="cred-info">
+        <div class="cred-label">Documented System</div>
+        <div class="cred-value">11-component Executive Operating Blueprint — thinking done, not just attended.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">
+      <div class="section-eyebrow-line"></div>
+      <span class="section-eyebrow-text">Sessions 1 & 2 — Partnership & Communication</span>
+    </div>
+    <h2 class="section-heading reveal">Partnership <em>Philosophy</em></h2>
+    <p class="section-lead reveal">What I believe about this work — and how it shapes every interaction I have on an executive's behalf.</p>
+
+    <div class="philosophy-grid">
+      <div class="philosophy-quote-block">
+        <blockquote class="pull-quote reveal">
+          "The difference between task execution and strategic partnership is simple, but deep. Task execution is doing what you're told. Strategic partnership is understanding <em>why</em> — and thinking two steps ahead."
+        </blockquote>
+        <p class="pull-attribution reveal reveal-delay-1">— Moniola, Partnership Philosophy</p>
+      </div>
+
+      <div class="philosophy-pillars">
+        <div class="pillar reveal">
+          <div class="pillar-num">What success looks like</div>
+          <div class="pillar-title">Outcomes, not output</div>
+          <div class="pillar-body">An executive who has space to think and lead. Decisions made faster because the right information is already in place. Problems resolved before they reach the executive's desk. Trust built so completely that double-checking becomes unnecessary.</div>
+        </div>
+        <div class="pillar reveal reveal-delay-1">
+          <div class="pillar-num">Communication protocol</div>
+          <div class="pillar-title">Clear. Structured. Actionable.</div>
+          <div class="pillar-body">Every message moves something forward. Structured emails with a direct subject, crisp context, bullet-point body, and a confident close. Response standards: internal 1–2 hours, external same day, urgent within 30 minutes. I draft first — I never ask what to say without trying.</div>
+        </div>
+        <div class="pillar reveal reveal-delay-2">
+          <div class="pillar-num">Writing on behalf of the executive</div>
+          <div class="pillar-title">Their voice. My precision.</div>
+          <div class="pillar-body">I match the executive's voice, stay decisive, remove confusion, and protect their time. I filter noise so the executive only sees what matters — and the world only sees what reflects well on them.</div>
+        </div>
+        <div class="pillar reveal reveal-delay-3">
+          <div class="pillar-num">The standard I hold myself to</div>
+          <div class="pillar-title">Invisible execution</div>
+          <div class="pillar-body">The highest compliment is not being thanked for solving a visible problem. It's when the executive never experiences the complexity — because everything works seamlessly in the background.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATING PRINCIPLES -->
+<section id="principles">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">
+      <div class="section-eyebrow-line"></div>
+      <span class="section-eyebrow-text">Sessions 3 & 11 — Personal Operating Principles</span>
+    </div>
+    <h2 class="section-heading reveal">How I operate when it <em>counts</em></h2>
+    <p class="section-lead reveal">Five principles that guide every decision I make — especially under pressure.</p>
+
+    <div class="principles-grid">
+      <div class="principle-cell reveal">
+        <div class="principle-n">01</div>
+        <div class="principle-title">Impact over activity</div>
+        <div class="principle-body">I prioritise work based on its contribution to executive objectives and risk reduction. I do not equate urgency with importance. My attention goes to the work that creates the greatest value.</div>
+        <span class="principle-tag">Prioritisation</span>
+      </div>
+      <div class="principle-cell reveal reveal-delay-1">
+        <div class="principle-n">02</div>
+        <div class="principle-title">Ahead of decisions, not behind tasks</div>
+        <div class="principle-body">I proactively identify risks and opportunities before they become problems. Wherever possible, I present context, options, and recommendations — not just escalations.</div>
+        <span class="principle-tag">Anticipation</span>
+      </div>
+      <div class="principle-cell reveal reveal-delay-2">
+        <div class="principle-n">03</div>
+        <div class="principle-title">Trust is a critical asset</div>
+        <div class="principle-body">Trust is built through reliability, discretion, accuracy, and follow-through. If I assure someone something is being managed, I ensure it is followed through to completion — without exception.</div>
+        <span class="principle-tag">Reliability</span>
+      </div>
+      <div class="principle-cell reveal reveal-delay-3">
+        <div class="principle-n">04</div>
+        <div class="principle-title">Protect capacity for performance</div>
+        <div class="principle-body">Sustainable excellence requires intentional management of workload and focus. I regularly reassess priorities and eliminate unnecessary work to maintain consistent support under pressure.</div>
+        <span class="principle-tag">Sustainability</span>
+      </div>
+      <div class="principle-cell reveal reveal-delay-4">
+        <div class="principle-n">05</div>
+        <div class="principle-title">Slow down when it's sensitive</div>
+        <div class="principle-body">When uncertainty exists around leadership, finance, or reputation — I verify facts, seek clarification, document decisions, and ensure actions are based on confirmed information. Speed is never worth a mistake that matters.</div>
+        <span class="principle-tag">Judgement</span>
+      </div>
+      <div class="principle-cell reveal reveal-delay-5" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background: rgba(200,151,63,0.04);">
+        <div style="font-family: var(--display); font-size: 48px; font-style:italic; font-weight: 300; color: var(--gold); line-height:1; margin-bottom:12px;">"Owned,<br>not just<br>responsible."</div>
+        <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color: var(--slate); font-weight:600;">The standard I hold myself to</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORKS -->
+<section id="frameworks">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">
+      <div class="section-eyebrow-line"></div>
+      <span class="section-eyebrow-text">Sessions 6, 7 & 8 — Security, Decision & Stakeholder</span>
+    </div>
+    <h2 class="section-heading reveal">The frameworks I <em>operate from</em></h2>
+    <p class="section-lead reveal">Documented, tested systems — not improvised responses. Every scenario has a protocol.</p>
+
+    <div class="frameworks-layout">
+
+      <!-- IAR Decision Framework -->
+      <div class="framework-card reveal">
+        <div class="framework-card-header">
+          <div class="framework-card-title">IAR Decision Framework</div>
+          <span class="framework-badge">Decision Protocol</span>
+        </div>
+        <div class="framework-card-body">
+          <p class="framework-intro">Every decision passes through three filters before I act, flag, or escalate. No guessing. No assumptions.</p>
+          <div class="iar-grid">
+            <div class="iar-cell">
+              <div class="iar-letter">I</div>
+              <div class="iar-word">Impact</div>
+              <div class="iar-desc">How serious are the consequences if wrong?</div>
+            </div>
+            <div class="iar-cell">
+              <div class="iar-letter">A</div>
+              <div class="iar-word">Authority</div>
+              <div class="iar-desc">Do I have authority to decide independently?</div>
+            </div>
+            <div class="iar-cell">
+              <div class="iar-letter">R</div>
+              <div class="iar-word">Reversibility</div>
+              <div class="iar-desc">Can this be corrected if it's wrong?</div>
+            </div>
+          </div>
+          <div class="decision-rows">
+            <div class="decision-row">
+              <span class="decision-level">Low risk</span>
+              <span class="decision-cond">Within authority, easily reversible</span>
+              <span class="decision-action act">Act</span>
+            </div>
+            <div class="decision-row">
+              <span class="decision-level">Moderate</span>
+              <span class="decision-cond">Shared ownership or uncertainty</span>
+              <span class="decision-action flag">Flag + Rec</span>
+            </div>
+            <div class="decision-row">
+              <span class="decision-level">High risk</span>
+              <span class="decision-cond">Sensitive, irreversible, beyond authority</span>
+              <span class="decision-action escalate">Escalate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stakeholder Communication -->
+      <div class="framework-card reveal reveal-delay-1">
+        <div class="framework-card-header">
+          <div class="framework-card-title">Stakeholder Communication</div>
+          <span class="framework-badge">Stakeholder Protocol</span>
+        </div>
+        <div class="framework-card-body">
+          <p class="framework-intro">Different stakeholders require different approaches. My goal is consistency, relationship protection, and confidence in the executive office.</p>
+          <div class="tier-list">
+            <div class="tier-row">
+              <div class="tier-name">Inner Circle</div>
+              <div class="tier-desc">Precise, timely, emotionally neutral. Every interaction intentional — credibility is built through discretion and consistent judgment.</div>
+            </div>
+            <div class="tier-row">
+              <div class="tier-name">Dept Heads</div>
+              <div class="tier-desc">Fair access, consistent communication on priorities and timelines. Create predictability so stakeholders never need to chase information.</div>
+            </div>
+            <div class="tier-row">
+              <div class="tier-name">External</div>
+              <div class="tier-desc">Professional, responsive, intentional. Even in delays, stakeholders receive clear updates and confidence that matters are handled.</div>
+            </div>
+            <div class="tier-row">
+              <div class="tier-name">Vendors</div>
+              <div class="tier-desc">Same professionalism as senior stakeholders. Clear expectations, consistent accountability, fairness throughout.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Information Security -->
+      <div class="framework-card reveal">
+        <div class="framework-card-header">
+          <div class="framework-card-title">Information Security Protocol</div>
+          <span class="framework-badge">Security Appendix</span>
+        </div>
+        <div class="framework-card-body">
+          <p class="framework-intro">Security is a daily discipline, not a one-time exercise. Most breaches happen because of simple mistakes — not sophisticated attacks.</p>
+          <div class="comm-list">
+            <div class="comm-item">
+              <span class="comm-tag">Email</span>
+              <span class="comm-text">Two-minute pause rule on confidential sends. Verify all recipients. Undo Send always enabled.</span>
+            </div>
+            <div class="comm-item">
+              <span class="comm-tag">Access</span>
+              <span class="comm-text">Password manager + MFA everywhere. Role-based permissions. Never shared through informal channels.</span>
+            </div>
+            <div class="comm-item">
+              <span class="comm-tag">Devices</span>
+              <span class="comm-text">Lock on every step away. Clean desk policy. Privacy screens in transit. All documents secured when not in use.</span>
+            </div>
+            <div class="comm-item">
+              <span class="comm-tag">Documents</span>
+              <span class="comm-text">Approved platforms only. Permissions verified before sharing. Weekly audits of shared executive files. Same-day shredding.</span>
+            </div>
+            <div class="comm-item">
+              <span class="comm-tag">In Person</span>
+              <span class="comm-text">Need-to-know principle. Confidential matters in private spaces only. No speakerphone in open environments.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Communication Protocol -->
+      <div class="framework-card reveal reveal-delay-1">
+        <div class="framework-card-header">
+          <div class="framework-card-title">Communication Protocol</div>
+          <span class="framework-badge">Comms Standard</span>
+        </div>
+        <div class="framework-card-body">
+          <p class="framework-intro">Every message I send must move something forward. If it doesn't, it shouldn't be sent.</p>
+          <div class="comm-list">
+            <div class="comm-item">
+              <span class="comm-tag">Subject</span>
+              <span class="comm-text">Straight to the point. Action type, topic, and deadline in one line. Example: <em>Action Required: Q2 Budget Approval (Today, 3PM)</em></span>
+            </div>
+            <div class="comm-item">
+              <span class="comm-tag">Structure</span>
+              <span class="comm-text">Quick context → bullets not paragraphs → confident close with a single, explicit action required.</span>
+            </div>
+            <div class="comm-item">
+              <span class="comm-tag">Response SLA</span>
+              <span class="comm-text">Internal: 1–2 hours. External: same business day. Urgent: 15–30 minutes. I slow down for clarity. I move fast when timing affects outcomes.</span>
+            </div>
+            <div class="comm-item">
+              <span class="comm-tag">On Behalf</span>
+              <span class="comm-text">I match the executive's voice, stay decisive, remove confusion. I draft first — never ask what to say without trying.</span>
+            </div>
+            <div class="comm-item">
+              <span class="comm-tag">Pre-Send</span>
+              <span class="comm-text">Is it clear? Is the action obvious? Does it reduce back-and-forth? If not, it doesn't go.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROOF / IN ACTION -->
+<section id="proof">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">
+      <div class="section-eyebrow-line"></div>
+      <span class="section-eyebrow-text">Sessions 9 & 10 — Simulation Evidence & Project Leadership</span>
+    </div>
+    <h2 class="section-heading reveal">Thinking under <em>pressure</em></h2>
+    <p class="section-lead reveal">Real scenarios. Documented decisions. Proof that the systems hold when circumstances don't cooperate.</p>
+
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <div class="proof-scenario">Scenario — Urgent Investor Briefing</div>
+        <div class="proof-title">Incomplete data. No time. High stakes.</div>
+        <div class="proof-body">Meeting confirmed hours before. Executive needed performance figures, project milestones, and partnership data. Several contributors unavailable, key information still outstanding.</div>
+        <div class="proof-outcome">
+          <span class="proof-outcome-label">Action</span>
+          <span class="proof-outcome-text">Informed the executive of the gaps. Compiled from verified data already available. Continued chasing outstanding items in parallel. Shared progress throughout — not just at the end.</span>
+        </div>
+      </div>
+
+      <div class="proof-card reveal reveal-delay-1">
+        <div class="proof-scenario">Scenario — Executive Travel Disruption</div>
+        <div class="proof-title">Flight schedule changed. Critical meeting at risk.</div>
+        <div class="proof-body">Days before a multi-day business event, the airline adjusted the schedule — creating a conflict with a high-priority meeting planned immediately after arrival.</div>
+        <div class="proof-outcome">
+          <span class="proof-outcome-label">Resolution</span>
+          <span class="proof-outcome-text">Already had alternative flights, backup hotels, transportation contacts, and contingency plans documented. Adjusted itinerary before the executive was ever aware of the issue.</span>
+        </div>
+      </div>
+
+      <div class="proof-card wide reveal">
+        <div>
+          <div class="proof-scenario">Operating at the Highest Level</div>
+          <div class="proof-title">The three levels of executive support — and the one I aim for.</div>
+          <div class="proof-body">Most EAs operate at the task or project level. I am building toward the ownership level — where the executive no longer needs to think about systems, because those systems already exist and work reliably.</div>
+        </div>
+        <div class="proof-levels">
+          <div class="proof-level">
+            <div class="proof-level-num">01</div>
+            <div class="proof-level-content">
+              <div class="proof-level-title">Task Level</div>
+              <div class="proof-level-body">Receives a request. Executes it well. The task is complete.</div>
+            </div>
+          </div>
+          <div class="proof-level">
+            <div class="proof-level-num">02</div>
+            <div class="proof-level-content">
+              <div class="proof-level-title">Project Level</div>
+              <div class="proof-level-body">Coordinates multiple workstreams. Success is measured by whether the executive achieved the purpose — not whether the logistics were booked.</div>
+            </div>
+          </div>
+          <div class="proof-level" style="background: rgba(200,151,63,0.06); padding: 14px 16px; border-radius: 4px; border-left: 2px solid var(--gold);">
+            <div class="proof-level-num" style="color: var(--gold-lt); opacity:1;">03</div>
+            <div class="proof-level-content">
+              <div class="proof-level-title" style="color: var(--gold-lt);">Ownership Level — My Target</div>
+              <div class="proof-level-body">Preferences, systems, contingencies, and briefing processes already exist and are documented. The executive doesn't think about logistics. Because I already have.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE / CTA -->
+<section id="close">
+  <div class="close-inner">
+    <div class="section-eyebrow reveal" style="justify-content:center;">
+      <div class="section-eyebrow-line"></div>
+      <span class="section-eyebrow-text">Work With Moniola</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="close-heading reveal">
+      The real value of this role is not in the tasks you complete.<br>It's in how much <em>easier, sharper, and more effective</em> you make the person you support.
+    </h2>
+    <div class="close-divider reveal"></div>
+    <p class="close-body reveal">
+      If you're an executive who needs a partner — not an assistant —
+      someone who brings systems, discretion, foresight, and ownership to the role,
+      I'd like to talk.
+    </p>
+    <div class="close-cta-row reveal">
+      <a href="mailto:moniola@email.com" class="btn-cta-primary">Get In Touch</a>
+      <a href="#philosophy" class="btn-cta-gold">Read the Blueprint</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Moni<span>ola</span></div>
+  <div class="footer-note">Executive Operating Blueprint · Moniola's EOB · All rights reserved</div>
+</footer>
+
+<script>
+// ── Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => io.observe(el));
+
+// ── Active nav link
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => navObserver.observe(s));
+
+// ── Trigger initial reveals for above-fold elements
+window.addEventListener('load', () => {
+  reveals.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('visible');
+  });
+});
+</script>
+</body>
+</html>
